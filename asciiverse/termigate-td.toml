@@ -1,0 +1,49 @@
+schema_version = 1
+id = "termigate-td"
+kind = "game"
+title = "Termigate TD"
+description = "Tower defense in pixel art, painted in the terminal: six campaign battlefields, five endless maps, upgrade trees, a bestiary and nights lit by your own towers."
+year = 2026
+license = "MIT"
+repo = "theasciiverse/termigate-td"
+provenance = "Sanekek's first public version is from November 28, 2026. The maps and waves are plain text files in the source, and the sprites are characters with a palette of their own."
+changes = "PATCHES.md"
+topics = ["tower-defense", "strategy", "pixel-art", "real-time", "campaign", "endless", "mouse", "half-block", "rust"]
+genre = "tower defense"
+new = true
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# upstream's v0.5 tag; PATCHES.md in theasciiverse/termigate-td
+[upstream]
+name = "Sanekek"
+url = "https://sanekek.github.io/Termigate_TD/"
+git = "https://github.com/Sanekek/Termigate_TD"
+
+# progress, exported saves and benchmark reports in
+# $XDG_STATE_HOME/termigate-td; LOG_LEVEL=debug logs to stderr
+[exec]
+game = "termigate-td"
+args = []
+
+# it runs from 40x10 up; from here on all four tower cards fit
+[min_terminal]
+cols = 68
+rows = 20
+
+# half blocks in 24-bit color
+[requires]
+utf8 = true
+color = "truecolor"
+mouse = false
+
+# 100x30, asciiverse/record-preview.sh: level 3, Broken Crossroads, by day
+# and then by night
+[media]
+cast = "asciiverse/termigate-td.cast"
+thumbnail_at = 22.0
+
+[release]
+source = "github"

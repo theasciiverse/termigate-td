@@ -4,6 +4,7 @@ mod game;
 mod gfx;
 mod input;
 mod levels;
+mod log;
 mod save;
 mod sprites;
 mod startup;

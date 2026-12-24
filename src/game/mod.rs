@@ -682,6 +682,7 @@ impl Game {
     }
 
     pub fn open_kingdom(&mut self) {
+        crate::log::info!("scene", "kingdom, {} peasants", self.campaign.currency);
         // Leaving a battle for the hub ends the run. Only campaign progress and
         // the result of the last finished run survive.
         self.abandon_run();
@@ -719,6 +720,7 @@ impl Game {
         if index >= LEVELS.len() {
             return;
         }
+        crate::log::info!("scene", "level {} {}", index + 1, LEVELS[index].name);
         self.start_level(index);
         self.enter_prepared_battle();
     }
@@ -1332,6 +1334,7 @@ impl Game {
     }
 
     pub fn say(&mut self, msg: &str) {
+        crate::log::info!("say", "{msg}");
         self.toast = (msg.to_string(), 2.5);
     }
 }

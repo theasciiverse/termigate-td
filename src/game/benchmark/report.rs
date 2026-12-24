@@ -468,6 +468,7 @@ impl Report {
             return;
         }
         let filename = self.filename();
+        let path = crate::save::in_state_dir(std::path::Path::new(&filename));
         let environment = format!(
             "Platform: native ({}/{})\nRenderer: ANSI truecolor terminal output\nTerminal type: {}\nTerminal program: {}\nTerminal program version: {}",
             std::env::consts::OS,
@@ -479,7 +480,7 @@ impl Report {
         let result = std::fs::OpenOptions::new()
             .write(true)
             .create_new(true)
-            .open(&filename);
+            .open(&path);
         self.export_status = match result {
             Ok(mut file) => {
                 if file
@@ -489,7 +490,7 @@ impl Report {
                     format!("Saved {filename}")
                 } else {
                     drop(file);
-                    let _ = std::fs::remove_file(&filename);
+                    let _ = std::fs::remove_file(&path);
                     "Could not finish writing the report".to_string()
                 }
             }

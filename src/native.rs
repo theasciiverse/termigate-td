@@ -267,8 +267,8 @@ pub fn main() {
                      --level N begins campaign level N (1-{}) in its Prepare phase.\n\
                      Without it the game opens in the kingdom hub.\n\
                      \n\
-                     Progress is saved to $XDG_DATA_HOME/termigate-td/progress.txt\n\
-                     (or ~/.local/share/termigate-td/progress.txt). Set TERMIGATE_TD_SAVE to\n\
+                     Progress is saved to $XDG_STATE_HOME/termigate-td/progress.txt\n\
+                     (or ~/.local/state/termigate-td/progress.txt). Set TERMIGATE_TD_SAVE to\n\
                      override the path. The Settings menu can reset all progress after a\n\
                      confirmation step.\n\
                      \n\

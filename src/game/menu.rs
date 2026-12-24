@@ -688,7 +688,7 @@ impl Game {
             MenuPage::Saves => &[self.save_menu.message],
             MenuPage::ConfirmImport => &["Replaces save and ends active run"],
             #[cfg(not(target_arch = "wasm32"))]
-            MenuPage::SavePath => &["Enter a file path"],
+            MenuPage::SavePath => &["Enter a file name or path"],
             MenuPage::ConfirmQuit => &["Y quit  •  N cancel"],
         };
         let centered = |text: &str| {

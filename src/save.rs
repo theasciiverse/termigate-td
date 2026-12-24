@@ -46,20 +46,65 @@ impl Default for SavedProgress {
     }
 }
 
-/// Allow tests and portable installs to choose a save file. Otherwise use XDG.
+/// Where the save, exports, and reports live: `$XDG_STATE_HOME/termigate-td`,
+/// else `~/.local/state/termigate-td` (`%LOCALAPPDATA%\termigate-td` on Windows).
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn state_dir() -> Option<PathBuf> {
+    let set = |name: &str| {
+        std::env::var_os(name)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+    };
+    let base = set("XDG_STATE_HOME").or_else(|| {
+        if cfg!(windows) {
+            set("LOCALAPPDATA")
+        } else {
+            set("HOME").map(|home| home.join(".local").join("state"))
+        }
+    })?;
+    Some(base.join("termigate-td"))
+}
+
+/// A file the player named: relative names are in the state folder.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn in_state_dir(name: &Path) -> PathBuf {
+    let Some(dir) = state_dir().filter(|_| !cfg!(test)) else {
+        return name.to_path_buf();
+    };
+    let _ = fs::create_dir_all(&dir);
+    dir.join(name)
+}
+
+/// Allow tests and portable installs to choose a save file. Otherwise use the
+/// state folder.
 #[cfg(not(target_arch = "wasm32"))]
 fn save_path() -> Option<PathBuf> {
     if let Some(path) = std::env::var_os("TERMIGATE_TD_SAVE") {
         let path = PathBuf::from(path);
         return (!path.as_os_str().is_empty()).then_some(path);
     }
-    let base = if let Some(dir) = std::env::var_os("XDG_DATA_HOME") {
-        PathBuf::from(dir)
-    } else {
-        let home = std::env::var_os("HOME")?;
-        PathBuf::from(home).join(".local").join("share")
-    };
-    Some(base.join("termigate-td").join(FILE_NAME))
+    let path = state_dir()?.join(FILE_NAME);
+    if !path.exists() && !cfg!(test) {
+        adopt_old_save(&path);
+    }
+    Some(path)
+}
+
+/// Progress from before the state folder was in the data folder. Move it once.
+#[cfg(not(target_arch = "wasm32"))]
+fn adopt_old_save(path: &Path) {
+    let old = std::env::var_os("XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| {
+            std::env::var_os("HOME").map(|home| PathBuf::from(home).join(".local").join("share"))
+        })
+        .map(|base| base.join("termigate-td").join(FILE_NAME));
+    if let Some(old) = old.filter(|old| old.is_file()) {
+        if let Some(dir) = path.parent() {
+            let _ = fs::create_dir_all(dir);
+        }
+        let _ = fs::rename(old, path);
+    }
 }
 
 /// Read progress from the default path, ignoring a missing or unreadable file.

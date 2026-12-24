@@ -83,10 +83,13 @@ impl Game {
                         &text
                     };
                     SaveAction::ExportFile(name.into())
-                } else if text.is_empty() {
-                    return true;
                 } else {
-                    SaveAction::ReadFile(text.into())
+                    let name = if text.is_empty() {
+                        DEFAULT_EXPORT_PATH
+                    } else {
+                        &text
+                    };
+                    SaveAction::ReadFile(name.into())
                 };
                 self.dismiss_menu();
                 self.save_menu.action = Some(action);
@@ -129,7 +132,7 @@ impl SaveMenu {
     pub(super) fn path_display(&self, width: usize) -> (String, usize) {
         let path = &self.path;
         let start = path.cursor.saturating_sub(width.saturating_sub(1));
-        let text = if path.text.is_empty() && path.export {
+        let text = if path.text.is_empty() {
             DEFAULT_EXPORT_PATH.chars().take(width).collect()
         } else {
             path.text.iter().skip(start).take(width).collect()

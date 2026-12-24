@@ -251,7 +251,7 @@ impl Session {
     fn handle_native_save_action(&mut self) {
         match self.game.save_menu.action.take() {
             Some(SaveAction::ExportFile(path)) => {
-                let result = save::export_to(&path, &self.game.saved_progress());
+                let result = save::export_to(&save::in_state_dir(&path), &self.game.saved_progress());
                 self.set_save_message(match result {
                     Ok(()) => "Save exported",
                     Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {
@@ -260,7 +260,7 @@ impl Session {
                     Err(_) => "Could not write the save file",
                 });
             }
-            Some(SaveAction::ReadFile(path)) => match std::fs::read_to_string(path) {
+            Some(SaveAction::ReadFile(path)) => match std::fs::read_to_string(save::in_state_dir(&path)) {
                 Ok(text) => self.prepare_import(&text),
                 Err(error) if error.kind() == io::ErrorKind::InvalidData => {
                     self.set_save_message("Invalid Termigate TD save file");

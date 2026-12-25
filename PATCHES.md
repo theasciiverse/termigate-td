@@ -19,6 +19,10 @@ Rules, maps, waves, art and texts are upstream's.
   the game was started. All are now in `$XDG_STATE_HOME/termigate-td` (default
   `~/.local/state/termigate-td`), unless a full path is typed. Old progress is
   moved across once. Importing without a name takes the last export's name.
+- **Windows** (`src/native/windows.rs`, new; `src/native.rs`, `src/main.rs`): the
+  terminal part was for Unix only. The same few functions (raw mode, window
+  size, input with a timeout) now exist on the Windows console, in its VT mode,
+  so keys and mouse arrive as on Unix. No new dependency.
 - **Session logging** (`src/log.rs`): off unless `LOG_LEVEL` is set, then to
   stderr. `LOG_LEVEL=info termigate-td 2>td.log` has what the game says and
   where the player is; `debug` adds every key and click.
@@ -28,11 +32,10 @@ Rules, maps, waves, art and texts are upstream's.
 - Upstream's workflows are removed on this branch: they fire on every `v*` tag
   and publish the browser version.
 - `.github/workflows/asciiverse-release.yml` (new): av archives for Linux
-  (static) and macOS, on x86-64 and ARM64, plus SHA256SUMS, on a `*-av.*` tag.
-- **No Windows yet.** The game talks to the terminal through `libc` itself
-  (`src/native.rs`); Windows needs the same few functions (raw mode, size,
-  input with a timeout) on the console API, with VT input and output on.
-  Planned as a second release.
+  (static), macOS and Windows, on x86-64 and ARM64, plus SHA256SUMS, on a `*-av.*` tag.
+- `asciiverse/check.py`, `asciiverse/play.py` (new): plays the start of level 1 in
+  a pseudo-terminal (keys, mouse, a new window size, saving, quitting); the
+  release workflow runs it on both Windows machines.
 - `.github/workflows/asciiverse-smoke.yml`, `asciiverse/smoke-local.py` (new):
   hub's smoke test against this repo's own release, for the time before the
   title is in the public catalog.

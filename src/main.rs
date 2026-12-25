@@ -1,7 +1,7 @@
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 mod native;
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn main() {
     native::main();
 }

@@ -95,7 +95,13 @@ mod term {
     }
 }
 
-#[cfg(unix)]
+// Terminal raw mode via the Windows console, in its VT mode: keys, mouse and
+// paste arrive as the same escape sequences as on Unix.
+
+#[cfg(windows)]
+#[path = "native/windows.rs"]
+mod term;
+
 use term::*;
 
 /// Set the initial frame rate with `TERMIGATE_TD_FPS`. A non-positive value
@@ -119,6 +125,10 @@ fn terminal_size() -> (usize, usize) {
                 return (ws.ws_col as usize, ws.ws_row as usize);
             }
         }
+    }
+    #[cfg(windows)]
+    if let Some(size) = window_size() {
+        return size;
     }
     (160, 50)
 }
@@ -268,7 +278,8 @@ pub fn main() {
                      Without it the game opens in the kingdom hub.\n\
                      \n\
                      Progress is saved to $XDG_STATE_HOME/termigate-td/progress.txt\n\
-                     (or ~/.local/state/termigate-td/progress.txt). Set TERMIGATE_TD_SAVE to\n\
+                     (or ~/.local/state/termigate-td/progress.txt; on Windows\n\
+                     %LOCALAPPDATA%\\termigate-td\\progress.txt). Set TERMIGATE_TD_SAVE to\n\
                      override the path. The Settings menu can reset all progress after a\n\
                      confirmation step.\n\
                      \n\

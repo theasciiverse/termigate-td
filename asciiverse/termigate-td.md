@@ -1,10 +1,10 @@
-**THREE ROADS MEET BEFORE YOUR GATE. SOMETHING WITH HORNS IS COMING DOWN ONE OF THEM.**
+**HOLD THE GATE!**
 
-It begins with boars. A few boars and some rats on a green road through the woods, and an archer tower at the bend to see them off. You could almost call it a pleasant afternoon. By the third battlefield there are werewolves between the trees, a troll that doesn't care about arrows, harpies that ignore the road altogether, and you're standing in the dark counting your gold and wondering if there's enough for a chapel.
+It begins with boars. A few boars and some rats on a green road through the woods, and one archer tower to see them off. A pleasant afternoon, really. By the third battlefield there are werewolves between the trees, a troll that laughs at arrows and harpies that ignore the road altogether, and you're counting your gold in the dark and wondering if there's enough for a chapel.
 
-This is tower defense painted in the terminal, tile by tile. Clouds throw their shadows over the grass, towers light up the night around them, and the ground remembers every fight in red. Archers shoot fast at anything, catapults drop stones into a crowd, barracks put a man in the road, and the chapel sends holy light through the thickest armor. Each of them goes up in level, and each one can be told whom to shoot first.
+Termigate TD is **tower defense as pixel art, painted right in your terminal**, and it's a beauty. Clouds throw their shadows over the grass. Towers light up the night around them. Archers shoot fast at anything, catapults drop stones into a crowd, barracks put a man in the road, and the chapel burns holy light through the thickest armor. Every one of them levels up, and every one can be told whom to shoot first.
 
-Back home, between the battles, your courtyard waits with its fountain, its sheep and its peasants. You'll spend those peasants on improvements that stay with you: sharper arrows, faster winches, a gate that takes a little more.
+Between battles there's your courtyard, with its fountain, its sheep and its peasants, where you buy the improvements that stay: sharper arrows, faster winches, a gate that takes a little more.
 
 - **Six campaign battlefields**, from the Green Road to the Throne of the Lich
 - **Five endless maps** for the evenings when you just want to see how long you'll last
@@ -30,7 +30,9 @@ Your kingdom is saved as you go.
 
 ## History
 
-Sanekek put the first version online on November 28, 2026, calling it "this wonderful project", and then hardly left it alone for a day. Within two weeks the bare battlefield had grown a courtyard, a bestiary, nights with fireflies, and an endless mode. It is a young game with old manners: no accounts, no shop, just a gate and the things that want to get through it.
+Sanekek put the first version online on November 28, 2026, called it "this wonderful project", and then could hardly leave it alone for a day. Two weeks later the bare battlefield had a courtyard, a bestiary, fireflies at night and an endless mode.
+
+And then it went and did something useful! The game paints a huge number of characters, and it comes with a benchmark. Andreas Kling ran that in Ladybird, his new web browser, saw where the text drawing was stuck, and fixed it: from 22 pictures a second to 116. Not bad for a few boars.
 
 ## Credits
 
